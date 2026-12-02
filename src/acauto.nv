@@ -418,16 +418,10 @@ fn is_leftmost_first(k: AcMatchKind) -> Bool
         AcLeftmostFirst => true
         _               => false
 
-// The byte with `A` to `Z` folded to `a` to `z`.
-fn fold(b: Int) -> Int
-    if b >= 'A' and b <= 'Z'
-        return b + 32
-    b
-
 // Whether a string holds at least one ASCII letter.
 fn has_ascii_letter(s: Str) -> Bool
     for i in 0..str.len(s)
-        let b = fold(str.byte_at_or(s, i, 0))
+        let b = ascii.lower(str.byte_at_or(s, i, 0))
         if b >= 'a' and b <= 'z'
             return true
     false
@@ -487,7 +481,7 @@ fn trie_insert(var t: Trie, pattern: Str, index: Int, c: AcConfig)
             return
         var b = str.byte_at_or(pattern, i, 0)
         if c.ascii_case_insensitive
-            b = fold(b)
+            b = ascii.lower(b)
         var child = t.next[s * 256 + b]
         if child == 0
             child = trie_add(var t, s, b)
